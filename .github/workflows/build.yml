@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -q KristalSMP-kaynak-kod.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -15,7 +16,8 @@ jobs:
         with:
           gradle-version: 8.10.2
       - run: gradle build
+        working-directory: KristalSMP
       - uses: actions/upload-artifact@v4
         with:
           name: KristalSMP
-          path: build/libs/*.jar
+          path: KristalSMP/build/libs/*.jar
